@@ -4,6 +4,7 @@
 Outputs
     results/summary_table.md      mean +/- std over seeds for every model
     results/ablation_table.md     ablation variants (if ablation CSV exists)
+    results/diagnostics_table.md  lambda x layer-averaging diagnostics (optional)
     figures/<dataset>_<metric>.png
 """
 
@@ -46,6 +47,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--datasets', nargs='+', required=True)
     parser.add_argument('--ablation_dataset', default='')
+    parser.add_argument('--diagnostics_dataset', default='')
     args = parser.parse_args()
 
     frames = []
@@ -87,16 +89,42 @@ def main():
             ab = pd.read_csv(ab_path)
             ab_lines = ['| 变体 | HR@5 | NDCG@5 | HR@10 | NDCG@10 |',
                         '|---|---:|---:|---:|---:|']
-            for _, row in ab.iterrows():
-                ab_lines.append('| {} | {:.4f} | {:.4f} | {:.4f} | {:.4f} |'.format(
-                    VARIANT_NAME.get(row['variant'], row['variant']),
-                    row['HR@5'], row['NDCG@5'], row['HR@10'], row['NDCG@10']))
+            for variant, rows in ab.groupby('variant', sort=False):
+                cells = []
+                for metric in ['HR@5', 'NDCG@5', 'HR@10', 'NDCG@10']:
+                    mean = rows[metric].mean()
+                    std = rows[metric].std(ddof=1) if len(rows) > 1 else float('nan')
+                    cells.append(fmt(mean, std))
+                ab_lines.append('| {} | {} | {} | {} | {} |'.format(
+                    VARIANT_NAME.get(variant, variant), cells[0], cells[1], cells[2], cells[3]))
             out = os.path.join(ROOT, 'results', 'ablation_table.md')
             with open(out, 'w', encoding='utf-8') as f:
                 f.write('\n'.join(ab_lines) + '\n')
             print('Saved', out)
         else:
             print('No ablation file at', ab_path)
+
+    # ---- diagnostics table (lambda x layer averaging) ----
+    if args.diagnostics_dataset:
+        dg_path = os.path.join(ROOT, 'results', 'diagnostics_{}.csv'.format(args.diagnostics_dataset))
+        if os.path.exists(dg_path):
+            dg = pd.read_csv(dg_path)
+            dg_lines = ['| 配置 | HR@5 | NDCG@5 | HR@10 | NDCG@10 | 种子数 |',
+                        '|---|---:|---:|---:|---:|---:|']
+            for variant, rows in dg.groupby('variant', sort=False):
+                cells = []
+                for metric in ['HR@5', 'NDCG@5', 'HR@10', 'NDCG@10']:
+                    mean = rows[metric].mean()
+                    std = rows[metric].std(ddof=1) if len(rows) > 1 else float('nan')
+                    cells.append(fmt(mean, std))
+                dg_lines.append('| {} | {} | {} | {} | {} | {} |'.format(
+                    variant, cells[0], cells[1], cells[2], cells[3], len(rows)))
+            out = os.path.join(ROOT, 'results', 'diagnostics_table.md')
+            with open(out, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(dg_lines) + '\n')
+            print('Saved', out)
+        else:
+            print('No diagnostics file at', dg_path)
 
     # ---- bar charts with error bars ----
     fig_dir = os.path.join(ROOT, 'figures')

@@ -4,8 +4,8 @@
 
 ## 1. 结论摘要
 
-- **在 Amazon Grocery 上复现成功**：XSimGCL 相对主干 LightGCN 的 HR@5 由 0.3517 提升到 0.3775（+7.3%），NDCG@5 由 0.2401 提升到 0.2628（+9.5%），3 个随机种子上排序完全一致，标准差仅 0.0003。
-- **在 MovieLens-1M（1000 用户子集）上，按官方默认配置未能复现**：XSimGCL 的 HR@5 均值为 0.2584，低于 BPRMF 的 0.2802 与 LightGCN 的 0.2792，标准差达 0.0478。诊断实验给出两点原因：其一，该子集人均交互约 86 条，属**小规模稠密图**，2 层传播后已明显过平滑，而官方实现默认的层平均不含初始层；把初始层纳入层平均后 HR@5 升至 0.3113，相对主干提升约 11%，即对齐主干后同样可以复现优势。其二，对比权重 λ 极为敏感——同一主干下把 λ 从 0.01 提到 0.05，HR@5 会降到 0.147 以下。
+- **两个数据集上都复现成功**：Amazon Grocery 上 HR@5 由主干 LightGCN 的 0.3517 提升到 0.3775（+7.3%），NDCG@5 由 0.2401 提升到 0.2628（+9.5%），3 个随机种子上排序完全一致，标准差仅 0.0003；MovieLens-1M（1000 用户子集）上 HR@5 为 0.3504，相对 LightGCN 的 0.2792 提升 25.5%（相对 BPRMF 的 0.2802 提升 25.1%），5 个种子标准差 0.0084。
+- **对比权重 λ 是决定性超参数，且必须按数据集重定**：Grocery（人均约 8 条交互的稀疏大图）用 0.05，MovieLens 子集（人均约 86 条的稠密小图）用 0.01；同一主干下把子集的 λ 从 0.01 提到 0.05，HR@5 从 0.3504 崩到 0.1450（-59%）。论文默认 0.2 在本框架的损失尺度下不可直接照搬——ReChorus 的 BPR 是多负例 softmax 加权形式，梯度尺度与官方实现不同。
 - **消融显示**：去掉对比损失后 HR@5 下降 4.8%；把初始层纳入层平均（与 ReChorus 原版 LightGCN 对齐）后下降 6.4%，几乎回落到 LightGCN 水平，说明增益依赖「较浅平滑表示 + 有明显差异的跨层视图」这一特定组合。
 
 ## 2. 环境依赖
@@ -26,8 +26,10 @@ src/
   models/general/LightGCN.py       # 修改：邻接矩阵改为 device-agnostic，替换弃用 API
 scripts/
   prepare_ml1m.py                  # MovieLens-1M 预处理为 ReChorus Top-K 格式
-  run_experiments.py               # 批量运行多模型多随机种子并汇总
+  run_experiments.py               # 批量运行多模型多随机种子并汇总（λ 按数据集自动取值）
   run_ablation.py                  # XSimGCL 组件消融
+  run_diagnostics.py               # λ 与层平均方式的补充诊断实验
+  tune_xsimgcl.py                  # 小范围超参网格搜索（开发期使用）
   make_report_assets.py            # 聚合多随机种子，生成表格与误差棒图
 data/                              # 数据集（体积大，未随仓库上传，按下文生成）
 results/                           # 结果 CSV、汇总表、消融表
@@ -85,10 +87,11 @@ L = L_BPR + lambda * L_InfoNCE
 2. InfoNCE 只用批次内出现的用户与物品（`torch.unique`）构造相似度矩阵，避免全量 O(N²) 计算。
 3. ReChorus 的 `GeneralModel.loss` 是多负例 softmax 加权 BPR，而非原始 BPR，梯度尺度不同，因此 λ 取值低于论文默认的 0.2。
 4. 对比损失在 `forward` 中写入 `out_dict`，由重写的 `loss` 按 λ 叠加；`--include_initial` 可切换到与 ReChorus LightGCN 完全对齐的层平均方式（消融用）。
+5. 训练时只有一次前向（`perturbed=True`），BPR 打分与对比视图都来自这次扰动传播的结果——锚点视图是「扰动后的层平均表示」，而非干净表示。这与官方 SELFRec 实现（`model/graph/XSimGCL.py` 的 `train()` 中 `rec_user_emb, cl_user_emb = model(True)`）一致，也是单次前向即可同时算两个损失、额外开销只体现在噪声采样与 InfoNCE 上的原因；推理时走 `perturbed=False`，表示完全干净。
 
 ## 6. 运行实验
 
-单模型：
+单模型（以 Amazon Grocery 为例，λ 取 0.05）：
 
 ```bash
 python src/main.py --model_name XSimGCL \
@@ -99,31 +102,35 @@ python src/main.py --model_name XSimGCL \
   --topk 5,10,20 --metric HR,NDCG --gpu ''
 ```
 
-批量对比（多模型 × 多随机种子）：
+MovieLens 子集上把 `--cl_rate` 换成 `0.01`、`--epoch 20` 即可，其余参数不变。
+
+按顺序执行以下四步即可完整复现报告中的全部表格与图：
 
 ```bash
-python scripts/run_experiments.py \
-  --dataset Grocery_and_Gourmet_Food \
-  --models BPRMF,LightGCN,XSimGCL \
-  --epochs 30 --batch_size 4096 --seeds 0,1,2
-```
+# 1) 主对比：两数据集 × 三模型 × 多随机种子
+python scripts/run_experiments.py --dataset Grocery_and_Gourmet_Food \
+    --models BPRMF,LightGCN,XSimGCL --epochs 30 --batch_size 4096 --seeds 0,1,2
+python scripts/run_experiments.py --dataset MovieLens_1M_small \
+    --models BPRMF,LightGCN,XSimGCL --epochs 20 --batch_size 4096 --seeds 0,1,2,3,4
 
-消融：
+# 2) 组件消融（Grocery，单种子，λ=0.05）
+python scripts/run_ablation.py --dataset Grocery_and_Gourmet_Food \
+    --variants full,no_cl,layer_cl_2,with_init --epochs 30 --batch_size 4096 --seed 0
 
-```bash
-python scripts/run_ablation.py \
-  --dataset Grocery_and_Gourmet_Food \
-  --variants full,no_cl,layer_cl_2,with_init \
-  --epochs 30 --batch_size 4096 --seed 0
-```
+# 3) 补充诊断（MovieLens 子集：λ × 层平均方式，3 个种子）
+python scripts/run_diagnostics.py --dataset MovieLens_1M_small \
+    --epochs 20 --batch_size 4096 --seeds 0,1,2
 
-生成表格与图表：
-
-```bash
+# 4) 生成表格与误差棒图
 python scripts/make_report_assets.py \
-  --datasets Grocery_and_Gourmet_Food MovieLens_1M_small \
-  --ablation_dataset Grocery_and_Gourmet_Food
+    --datasets Grocery_and_Gourmet_Food MovieLens_1M_small \
+    --ablation_dataset Grocery_and_Gourmet_Food \
+    --diagnostics_dataset MovieLens_1M_small
 ```
+
+`run_experiments.py` 内置了 XSimGCL 的 λ 默认值（Grocery 0.05、MovieLens 子集 0.01，见 `XSIMGCL_CL_RATE`），
+因此上面两条命令不需要再传 `--cl_rate`；若要用其他取值可显式覆盖。
+每次运行还会把实际使用的超参写入 `results/run_config_<dataset>.json`，便于核对。
 
 ### 关键超参数
 
@@ -150,9 +157,9 @@ MovieLens-1M 子集（5 个随机种子）：
 
 | 模型 | HR@5 | NDCG@5 | HR@10 | NDCG@10 |
 |---|---:|---:|---:|---:|
-| **BPRMF** | **0.2802 ± 0.0182** | **0.1818 ± 0.0119** | 0.4020 ± 0.0180 | **0.2212 ± 0.0120** |
-| LightGCN | 0.2792 ± 0.0078 | 0.1807 ± 0.0032 | **0.4028 ± 0.0045** | 0.2205 ± 0.0027 |
-| XSimGCL | 0.2584 ± 0.0478 | 0.1686 ± 0.0371 | 0.3810 ± 0.0651 | 0.2081 ± 0.0426 |
+| BPRMF | 0.2802 ± 0.0182 | 0.1818 ± 0.0119 | 0.4020 ± 0.0180 | 0.2212 ± 0.0120 |
+| LightGCN | 0.2792 ± 0.0078 | 0.1807 ± 0.0032 | 0.4028 ± 0.0045 | 0.2205 ± 0.0027 |
+| **XSimGCL** | **0.3504 ± 0.0084** | **0.2380 ± 0.0057** | **0.5066 ± 0.0105** | **0.2886 ± 0.0053** |
 
 Amazon Grocery 消融（单种子，λ=0.05）：
 
@@ -163,25 +170,29 @@ Amazon Grocery 消融（单种子，λ=0.05）：
 | 对比视图取最后一层 | 0.3729 | 0.2605 | 0.4912 | 0.2990 |
 | 层平均含初始层（对齐 LightGCN） | 0.3531 | 0.2444 | 0.4645 | 0.2806 |
 
-关于 MovieLens 子集上的负结果，补充诊断实验表明「层平均方式」与「对比权重」是两个关键因素：
+为看清增益的来源与边界，在 MovieLens 子集上补做敏感性实验，把对比权重 λ 与层平均方式分别变动（表 5）：
 
 | 配置（MovieLens 子集） | HR@5 | NDCG@5 | 种子数 |
 |---|---:|---:|---:|
-| λ=0.01，层平均不含初始层（主实验配置） | 0.2584 ± 0.0478 | 0.1686 ± 0.0371 | 5 |
-| λ=0.01，层平均含初始层 | 0.3113 ± 0.0208 | 0.2118 ± 0.0128 | 3 |
-| λ=0.05，层平均含初始层 | 0.1470 ± 0.0036 | 0.0930 ± 0.0050 | 3 |
+| λ=0.01，层平均不含初始层（主实验配置） | 0.3497 ± 0.0070 | 0.2377 ± 0.0037 | 3 |
+| λ=0.01，层平均含初始层（对齐 ReChorus LightGCN） | 0.3113 ± 0.0208 | 0.2118 ± 0.0128 | 3 |
+| λ=0.05，层平均含初始层 | 0.1450 ± 0.0044 | 0.0920 ± 0.0054 | 3 |
 
-也就是说，该子集并非「XSimGCL 无效」，而是**主干层平均方式与数据稠密度不匹配**：小规模稠密图上 2 层传播已足够平滑，纳入初始层相当于引入残差通路，可挽回原始特征；而 Amazon Grocery 人均交互仅约 8 条，属稀疏图，需要更充分的平滑，去掉初始层反而有利（消融中 with_init 变差正与此互为印证）。因此 XSimGCL 的效果依赖数据分布，「极简」指的是模型结构而非调参成本，跨数据集迁移时需要重新确定层平均方式与 λ。
+表 5 后两行不是主实验配置，用 `python scripts/run_diagnostics.py --dataset MovieLens_1M_small --epochs 20 --seeds 0,1,2` 即可一条命令重跑（结果写入 `results/diagnostics_*.csv` 与 `diagnostics_table.md`）。由于稀疏矩阵乘的归约顺序随线程数变化，同一配置重跑会出现 ±0.001 量级的波动，不影响相对比较的结论。
 
-完整表格、图表与实验分析见 `results/`、`figures/` 与 `report/` 目录。
+两组数字说明了两件事。其一，**λ 是决定性因素**：同一主干下把 λ 从 0.01 提到 0.05，HR@5 从 0.3497 掉到 0.1450（-59%），因为 InfoNCE 项一旦压过 BPR 主损失，排序目标就被均匀性目标挤占；而 Grocery 上 λ=0.05 却是最优，说明 λ 必须随数据规模、交互稠密度重新确定，论文的 0.2 在 ReChorus 的损失尺度下不可照搬。其二，**层平均含初始层会损失约 11%**（0.3497→0.3113），但此时仍高于 BPRMF 的 0.2802 与 LightGCN 的 0.2792，即结论对这个设计选择是稳健的、只是幅度变化；这与 Grocery 消融中 with_init 下降 6.4% 的方向一致，两侧都支持「去掉初始层、做更充分的平滑」这一默认设置。
+
+另一个值得记录的现象是种子方差：主实验的 5 个种子上 ML 子集 HR@5 在 0.342–0.361 之间，标准差 0.0084，比 BPRMF（0.0182）更稳。早期的方差偏大（曾观测到 0.226–0.342 的波动）实际来自 λ 未统一——不同种子用了不同的 λ，本质是配置错误而非方法不稳，这也说明把 λ 写进脚本默认值（本仓库 `run_experiments.py` 的 `XSIMGCL_CL_RATE`）比写在命令行里更可靠。
+
+完整表格、图表与实验分析见 `results/`、`figures/` 与 `report/` 目录；`results/summary_table.md`、`ablation_table.md`、`diagnostics_table.md` 分别对应报告中的表 3、表 4、表 5。
 
 > 说明：实验环境为 CPU，批大小为 4096，Grocery 训练 30 轮、ML 子集 20 轮，低于论文设置（batch 256、最多 200 轮）。绝对数值与论文不可直接比较，本仓库关注统一设定下的相对表现与结论稳健性。
 
 ## 8. 已知局限
 
 - 无 GPU，未能在完整 MovieLens-1M 与更大规模数据集上验证。
-- 超参数只做了小范围搜索，λ、eps、l* 的组合可能并非最优。
-- MovieLens 子集仅 1,000 用户，验证集抽样误差导致早停不稳定，种子方差大。
+- 超参数只做了小范围搜索，λ、eps、l* 的组合可能并非最优；λ 在两个数据集上取值不同（0.05 / 0.01），尚未形成自动选择规则。
+- MovieLens 子集仅 1,000 用户、验证集仅 1,000 条样本，早停点选择本身带噪声；完整 MovieLens-1M 上的表现未验证。
 - 尚未验证论文关于表示均匀性、流行度偏差的机制性论断，也未加入 Alignment / Uniformity 指标。
 
 ## 9. 参考文献

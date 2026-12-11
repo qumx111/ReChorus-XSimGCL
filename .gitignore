@@ -12,3 +12,8 @@ tmp/
 search.py
 *.pkl
 .vscode/
+
+# 数据集体积大，且可按 README 第 4 节脚本重新生成，不纳入版本库
+# （保留 data/README.md 作为数据目录的说明）
+data/*
+!data/README.md

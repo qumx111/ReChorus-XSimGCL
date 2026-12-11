@@ -1,12 +1,12 @@
-python==3.10.4
-torch==1.12.1
-cudatoolkit==10.2.89
-numpy==1.22.3
-ipython==8.10.0
-jupyter==1.0.0
-tqdm==4.66.1
-pandas==1.4.4
-scikit-learn==1.1.3
-scipy==1.7.3
-pickle
-yaml
+# 运行本仓库实验所需的最小依赖（Python >= 3.10）
+# 本次实验在无 GPU 的 Windows 机器上完成：Python 3.14 + torch 2.x（CPU 版）。
+# 上游 ReChorus 原始环境为 Python 3.10.4 / torch 1.12.1 / cudatoolkit 10.2.89，
+# 二者都能运行本仓库代码（代码已去掉硬编码 .cuda()，统一走 .to(device)）。
+torch>=1.12
+numpy>=1.22
+pandas>=1.4
+scipy>=1.7
+scikit-learn>=1.1
+tqdm>=4.66
+PyYAML>=6.0
+matplotlib>=3.5
