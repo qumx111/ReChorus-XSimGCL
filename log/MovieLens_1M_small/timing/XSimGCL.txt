@@ -1,0 +1,71 @@
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\DCNv2.py:100: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  x_{l+1} = \sum_{i=1}^K G_i(x_l)E_i(x_l)+x_l
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\WideDeep.py:7: SyntaxWarning: "\&" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\&"? A raw string is also an option.
+  Wide {\&} Deep Learning for Recommender Systems, Cheng et al. 2016. The 1st workshop on deep learning for recommender systems.
+Namespace(model_name='XSimGCL', model_mode='')
+--------------------------------------------- BEGIN: 2026-12-11 14:06:01 ---------------------------------------------
+
+=========================================
+ Arguments          | Values             
+=========================================
+ batch_size         | 4096              
+ cl_rate            | 0.01              
+ data_appendix      |                   
+ dataset            | MovieLens_1M_small
+ dropout            | 0                 
+ early_stop         | 11                
+ emb_size           | 64                
+ epoch              | 10                
+ eps                | 0.1               
+ eval_batch_size    | 4096              
+ gpu                |                   
+ include_initial    | 0                 
+ l2                 | 1e-06             
+ layer_cl           | 1                 
+ lr                 | 0.001             
+ main_metric        |                   
+ n_layers           | 2                 
+ num_neg            | 1                 
+ num_workers        | 0                 
+ optimizer          | Adam              
+ random_seed        | 0                 
+ save_final_results | 0                 
+ tau                | 0.2               
+ test_all           | 0                 
+ topk               | 5,10,20           
+=========================================
+Device: cpu
+Load corpus from D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\data\MovieLens_1M_small\BaseReader.pkl
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\general\XSimGCL.py:56: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  sparse_adj = torch.sparse_coo_tensor(indices, values, tuple(coo.shape)).coalesce()
+#params: 198848
+XSimGCL(
+  (encoder): XSimGCL_Encoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.FloatTensor of size 2106x64]
+        (user_emb): Parameter containing: [torch.FloatTensor of size 1001x64]
+    )
+  )
+)
+Prepare dev:   0%|          | 0/1000 [00:00<?, ?it/s]                                                     Prepare test:   0%|          | 0/1000 [00:00<?, ?it/s]                                                      Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Test Before Training: (HR@5:0.1260,NDCG@5:0.0749,HR@10:0.2140,NDCG@10:0.1028,HR@20:0.3710,NDCG@20:0.1419)
+Optimizer: Adam
+Epoch 1  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 1  :  52%|███████████████████████████▏                        | 11/21 [00:01<00:00, 10.50it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 1     loss=0.7618 [4.0 s]	dev=(HR@5:0.2720,NDCG@5:0.1754) [0.1 s] *
+Epoch 2  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 2  :  29%|███████████████▏                                     | 6/21 [00:01<00:02,  5.84it/s]Epoch 2  :  67%|██████████████████████████████████▋                 | 14/21 [00:02<00:01,  6.94it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 2     loss=0.7536 [3.1 s]	dev=(HR@5:0.3080,NDCG@5:0.2108) [0.0 s] *
+Epoch 3  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 3  :  24%|████████████▌                                        | 5/21 [00:01<00:03,  4.52it/s]Epoch 3  :  71%|█████████████████████████████████████▏              | 15/21 [00:02<00:00,  7.39it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 3     loss=0.7500 [3.0 s]	dev=(HR@5:0.3000,NDCG@5:0.2091) [0.0 s]
+Epoch 4  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 4  :  48%|████████████████████████▊                           | 10/21 [00:01<00:01,  9.12it/s]Epoch 4  :  95%|█████████████████████████████████████████████████▌  | 20/21 [00:02<00:00,  9.39it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 4     loss=0.7479 [2.5 s]	dev=(HR@5:0.3120,NDCG@5:0.2159) [0.0 s] *
+Epoch 5  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 5  :  24%|████████████▌                                        | 5/21 [00:01<00:03,  4.51it/s]Epoch 5  :  57%|█████████████████████████████▋                      | 12/21 [00:02<00:01,  5.15it/s]Epoch 5  : 100%|████████████████████████████████████████████████████| 21/21 [00:03<00:00,  6.67it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 5     loss=0.7465 [3.6 s]	dev=(HR@5:0.3170,NDCG@5:0.2189) [0.0 s] *
+Epoch 6  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 6  :  48%|████████████████████████▊                           | 10/21 [00:01<00:01,  9.85it/s]Epoch 6  : 100%|████████████████████████████████████████████████████| 21/21 [00:02<00:00, 10.13it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 6     loss=0.7455 [2.3 s]	dev=(HR@5:0.3300,NDCG@5:0.2271) [0.0 s] *
+Epoch 7  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 7  :  48%|████████████████████████▊                           | 10/21 [00:01<00:01,  9.14it/s]Epoch 7  :  95%|█████████████████████████████████████████████████▌  | 20/21 [00:02<00:00,  9.58it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 7     loss=0.7447 [2.4 s]	dev=(HR@5:0.3400,NDCG@5:0.2330) [0.0 s] *
+Epoch 8  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 8  :  48%|████████████████████████▊                           | 10/21 [00:01<00:01,  9.19it/s]Epoch 8  :  95%|█████████████████████████████████████████████████▌  | 20/21 [00:02<00:00,  9.37it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 8     loss=0.7439 [2.5 s]	dev=(HR@5:0.3440,NDCG@5:0.2364) [0.0 s] *
+Epoch 9  :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 9  :  48%|████████████████████████▊                           | 10/21 [00:01<00:01,  9.66it/s]Epoch 9  :  95%|█████████████████████████████████████████████████▌  | 20/21 [00:02<00:00,  9.69it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 9     loss=0.7432 [2.4 s]	dev=(HR@5:0.3500,NDCG@5:0.2400) [0.0 s] *
+Epoch 10 :   0%|                                                             | 0/21 [00:00<?, ?it/s]Epoch 10 :  43%|██████████████████████▋                              | 9/21 [00:01<00:01,  9.00it/s]Epoch 10 :  90%|███████████████████████████████████████████████     | 19/21 [00:02<00:00,  9.30it/s]                                                                                                    Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    Epoch 10    loss=0.7425 [2.5 s]	dev=(HR@5:0.3670,NDCG@5:0.2473) [0.0 s] *
+
+Best Iter(dev)=   10	 dev=(HR@5:0.3670,NDCG@5:0.2473) [28.6 s] 
+Load model from ../model/XSimGCL/XSimGCL__MovieLens_1M_small__0__lr=0.001__l2=1e-06__emb_size=64__n_layers=2__cl_rate=0.01__eps=0.1__tau=0.2__layer_cl=1.pt
+Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    
+Dev  After Training: (HR@5:0.3670,NDCG@5:0.2473,HR@10:0.5070,NDCG@10:0.2927,HR@20:0.6550,NDCG@20:0.3297)
+Predict:   0%|                                                                | 0/1 [00:00<?, ?it/s]                                                                                                    
+Test After Training: (HR@5:0.3220,NDCG@5:0.2118,HR@10:0.4640,NDCG@10:0.2571,HR@20:0.6060,NDCG@20:0.2931)
+
+--------------------------------------------- END: 2026-12-11 14:06:30 ---------------------------------------------
+------------------

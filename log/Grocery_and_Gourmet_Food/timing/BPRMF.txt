@@ -1,0 +1,53 @@
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\DCNv2.py:100: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  x_{l+1} = \sum_{i=1}^K G_i(x_l)E_i(x_l)+x_l
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\WideDeep.py:7: SyntaxWarning: "\&" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\&"? A raw string is also an option.
+  Wide {\&} Deep Learning for Recommender Systems, Cheng et al. 2016. The 1st workshop on deep learning for recommender systems.
+Namespace(model_name='BPRMF', model_mode='')
+--------------------------------------------- BEGIN: 2026-12-11 14:04:01 ---------------------------------------------
+
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 4096                
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 4                   
+ emb_size           | 64                  
+ epoch              | 3                   
+ eval_batch_size    | 4096                
+ gpu                |                     
+ l2                 | 1e-06               
+ lr                 | 0.001               
+ main_metric        |                     
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 0                   
+ save_final_results | 0                   
+ test_all           | 0                   
+ topk               | 5,10,20             
+===========================================
+Device: cpu
+Load corpus from D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\data\Grocery_and_Gourmet_Food\BaseReader.pkl
+#params: 1497344
+BPRMF(
+  (u_embeddings): Embedding(14682, 64)
+  (i_embeddings): Embedding(8714, 64)
+)
+Prepare dev:   0%|          | 0/14681 [00:00<?, ?it/s]                                                      Prepare test:   0%|          | 0/14681 [00:00<?, ?it/s]                                                       Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Test Before Training: (HR@5:0.0523,NDCG@5:0.0313,HR@10:0.1034,NDCG@10:0.0475,HR@20:0.2037,NDCG@20:0.0726)
+Optimizer: Adam
+Epoch 1  :   0%|                                                             | 0/30 [00:00<?, ?it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    make dirs: ../model/BPRMF
+Epoch 1     loss=0.6931 [3.3 s]	dev=(HR@5:0.0584,NDCG@5:0.0350) [0.1 s] *
+Epoch 2  :   0%|                                                             | 0/30 [00:00<?, ?it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Epoch 2     loss=0.6919 [0.9 s]	dev=(HR@5:0.1624,NDCG@5:0.1088) [0.1 s] *
+Epoch 3  :   0%|                                                             | 0/30 [00:00<?, ?it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Epoch 3     loss=0.6854 [1.0 s]	dev=(HR@5:0.2306,NDCG@5:0.1516) [0.1 s] *
+
+Best Iter(dev)=    3	 dev=(HR@5:0.2306,NDCG@5:0.1516) [5.5 s] 
+Load model from ../model/BPRMF/BPRMF__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=4096.pt
+Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    
+Dev  After Training: (HR@5:0.2306,NDCG@5:0.1516,HR@10:0.3185,NDCG@10:0.1802,HR@20:0.4141,NDCG@20:0.2042)
+Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    
+Test After Training: (HR@5:0.1985,NDCG@5:0.1225,HR@10:0.2925,NDCG@10:0.1530,HR@20:0.3918,NDCG@20:0.1780)
+
+--------------------------------------------- END: 2026-12-11 14:04:07 ---------------------------------------------
+------------------

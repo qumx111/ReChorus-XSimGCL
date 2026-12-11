@@ -30,6 +30,7 @@ scripts/
   run_ablation.py                  # XSimGCL 组件消融
   run_diagnostics.py               # λ 与层平均方式的补充诊断实验
   tune_xsimgcl.py                  # 小范围超参网格搜索（开发期使用）
+  bench_time.py                    # 隔离测量各模型单轮训练耗时
   make_report_assets.py            # 聚合多随机种子，生成表格与误差棒图
 data/                              # 数据集（体积大，未随仓库上传，按下文生成）
 results/                           # 结果 CSV、汇总表、消融表
@@ -126,6 +127,9 @@ python scripts/make_report_assets.py \
     --datasets Grocery_and_Gourmet_Food MovieLens_1M_small \
     --ablation_dataset Grocery_and_Gourmet_Food \
     --diagnostics_dataset MovieLens_1M_small
+
+# 5) 计时基准（隔离测量单轮耗时，参数与上表一致）
+python scripts/bench_time.py
 ```
 
 `run_experiments.py` 内置了 XSimGCL 的 λ 默认值（Grocery 0.05、MovieLens 子集 0.01，见 `XSIMGCL_CL_RATE`），
@@ -184,7 +188,7 @@ Amazon Grocery 消融（单种子，λ=0.05）：
 
 另一个值得记录的现象是种子方差：主实验的 5 个种子上 ML 子集 HR@5 在 0.342–0.361 之间，标准差 0.0084，比 BPRMF（0.0182）更稳。早期的方差偏大（曾观测到 0.226–0.342 的波动）实际来自 λ 未统一——不同种子用了不同的 λ，本质是配置错误而非方法不稳，这也说明把 λ 写进脚本默认值（本仓库 `run_experiments.py` 的 `XSIMGCL_CL_RATE`）比写在命令行里更可靠。
 
-完整表格、图表与实验分析见 `results/`、`figures/` 与 `report/` 目录；`results/summary_table.md`、`ablation_table.md`、`diagnostics_table.md` 分别对应报告中的表 3、表 4、表 5。
+完整表格、图表与实验分析见 `results/`、`figures/` 与 `report/` 目录；`results/summary_table.md`、`ablation_table.md`、`diagnostics_table.md` 分别对应报告中的表 3、表 4、表 5。训练开销的隔离测量（报告表 6）由 `scripts/bench_time.py` 生成，写入 `results/timing_isolated.csv`：单轮耗时 XSimGCL 约为主干 LightGCN 的 2.1 倍（Grocery）与 1.4 倍（MovieLens 子集）。主实验日志里的耗时是在多个任务并行时记录的，只宜作量级参考。
 
 > 说明：实验环境为 CPU，批大小为 4096，Grocery 训练 30 轮、ML 子集 20 轮，低于论文设置（batch 256、最多 200 轮）。绝对数值与论文不可直接比较，本仓库关注统一设定下的相对表现与结论稳健性。
 

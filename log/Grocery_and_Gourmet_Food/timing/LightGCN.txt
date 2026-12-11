@@ -1,0 +1,60 @@
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\DCNv2.py:100: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  x_{l+1} = \sum_{i=1}^K G_i(x_l)E_i(x_l)+x_l
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\WideDeep.py:7: SyntaxWarning: "\&" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\&"? A raw string is also an option.
+  Wide {\&} Deep Learning for Recommender Systems, Cheng et al. 2016. The 1st workshop on deep learning for recommender systems.
+Namespace(model_name='LightGCN', model_mode='')
+--------------------------------------------- BEGIN: 2026-12-11 14:04:13 ---------------------------------------------
+
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 4096                
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 4                   
+ emb_size           | 64                  
+ epoch              | 3                   
+ eval_batch_size    | 4096                
+ gpu                |                     
+ l2                 | 1e-08               
+ lr                 | 0.001               
+ main_metric        |                     
+ n_layers           | 2                   
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 0                   
+ save_final_results | 0                   
+ test_all           | 0                   
+ topk               | 5,10,20             
+===========================================
+Device: cpu
+Load corpus from D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\data\Grocery_and_Gourmet_Food\BaseReader.pkl
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\general\LightGCN.py:136: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  return torch.sparse_coo_tensor(i, v, tuple(coo.shape)).coalesce()
+#params: 1497344
+LightGCN(
+  (encoder): LGCNEncoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.FloatTensor of size 8714x64]
+        (user_emb): Parameter containing: [torch.FloatTensor of size 14682x64]
+    )
+  )
+)
+Prepare dev:   0%|          | 0/14681 [00:00<?, ?it/s]                                                      Prepare test:   0%|          | 0/14681 [00:00<?, ?it/s]                                                       Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Test Before Training: (HR@5:0.0479,NDCG@5:0.0282,HR@10:0.0986,NDCG@10:0.0443,HR@20:0.1929,NDCG@20:0.0678)
+Optimizer: Adam
+Epoch 1  :   0%|                                                             | 0/30 [00:00<?, ?it/s]Epoch 1  :  27%|██████████████▏                                      | 8/30 [00:01<00:02,  7.61it/s]Epoch 1  :  57%|█████████████████████████████▍                      | 17/30 [00:02<00:01,  7.92it/s]Epoch 1  :  83%|███████████████████████████████████████████▎        | 25/30 [00:03<00:00,  7.83it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    make dirs: ../model/LightGCN
+Epoch 1     loss=0.6913 [5.8 s]	dev=(HR@5:0.2752,NDCG@5:0.1860) [0.3 s] *
+Epoch 2  :   0%|                                                             | 0/30 [00:00<?, ?it/s]Epoch 2  :  30%|███████████████▉                                     | 9/30 [00:01<00:02,  8.30it/s]Epoch 2  :  60%|███████████████████████████████▏                    | 18/30 [00:02<00:01,  8.20it/s]Epoch 2  :  90%|██████████████████████████████████████████████▊     | 27/30 [00:03<00:00,  8.05it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Epoch 2     loss=0.6680 [3.9 s]	dev=(HR@5:0.2981,NDCG@5:0.2032) [0.3 s] *
+Epoch 3  :   0%|                                                             | 0/30 [00:00<?, ?it/s]Epoch 3  :  27%|██████████████▏                                      | 8/30 [00:01<00:02,  7.96it/s]Epoch 3  :  57%|█████████████████████████████▍                      | 17/30 [00:02<00:01,  8.11it/s]Epoch 3  :  87%|█████████████████████████████████████████████       | 26/30 [00:03<00:00,  8.28it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Epoch 3     loss=0.6058 [3.9 s]	dev=(HR@5:0.3030,NDCG@5:0.2075) [0.3 s] *
+
+Best Iter(dev)=    3	 dev=(HR@5:0.3030,NDCG@5:0.2075) [14.4 s] 
+Load model from ../model/LightGCN/LightGCN__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=2__batch_size=4096.pt
+Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    
+Dev  After Training: (HR@5:0.3030,NDCG@5:0.2075,HR@10:0.4148,NDCG@10:0.2440,HR@20:0.5167,NDCG@20:0.2697)
+Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    
+Test After Training: (HR@5:0.2621,NDCG@5:0.1704,HR@10:0.3830,NDCG@10:0.2097,HR@20:0.4898,NDCG@20:0.2367)
+
+--------------------------------------------- END: 2026-12-11 14:04:34 ---------------------------------------------
+------------------

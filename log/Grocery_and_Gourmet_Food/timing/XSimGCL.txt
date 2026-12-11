@@ -1,0 +1,65 @@
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\DCNv2.py:100: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  x_{l+1} = \sum_{i=1}^K G_i(x_l)E_i(x_l)+x_l
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\context\WideDeep.py:7: SyntaxWarning: "\&" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\&"? A raw string is also an option.
+  Wide {\&} Deep Learning for Recommender Systems, Cheng et al. 2016. The 1st workshop on deep learning for recommender systems.
+Namespace(model_name='XSimGCL', model_mode='')
+--------------------------------------------- BEGIN: 2026-12-11 14:04:39 ---------------------------------------------
+
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 4096                
+ cl_rate            | 0.05                
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 4                   
+ emb_size           | 64                  
+ epoch              | 3                   
+ eps                | 0.1                 
+ eval_batch_size    | 4096                
+ gpu                |                     
+ include_initial    | 0                   
+ l2                 | 1e-06               
+ layer_cl           | 1                   
+ lr                 | 0.001               
+ main_metric        |                     
+ n_layers           | 2                   
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 0                   
+ save_final_results | 0                   
+ tau                | 0.2                 
+ test_all           | 0                   
+ topk               | 5,10,20             
+===========================================
+Device: cpu
+Load corpus from D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\data\Grocery_and_Gourmet_Food\BaseReader.pkl
+D:\WorkBuddyData\2026-12\rechorus-reproduction\ReChorus-XSimGCL\src\models\general\XSimGCL.py:56: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  sparse_adj = torch.sparse_coo_tensor(indices, values, tuple(coo.shape)).coalesce()
+#params: 1497344
+XSimGCL(
+  (encoder): XSimGCL_Encoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.FloatTensor of size 8714x64]
+        (user_emb): Parameter containing: [torch.FloatTensor of size 14682x64]
+    )
+  )
+)
+Prepare dev:   0%|          | 0/14681 [00:00<?, ?it/s]                                                      Prepare test:   0%|          | 0/14681 [00:00<?, ?it/s]                                                       Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Test Before Training: (HR@5:0.0527,NDCG@5:0.0314,HR@10:0.1037,NDCG@10:0.0478,HR@20:0.2078,NDCG@20:0.0738)
+Optimizer: Adam
+Epoch 1  :   0%|                                                             | 0/30 [00:00<?, ?it/s]Epoch 1  :  13%|███████                                              | 4/30 [00:01<00:07,  3.55it/s]Epoch 1  :  27%|██████████████▏                                      | 8/30 [00:02<00:06,  3.63it/s]Epoch 1  :  40%|████████████████████▊                               | 12/30 [00:03<00:04,  3.67it/s]Epoch 1  :  53%|███████████████████████████▋                        | 16/30 [00:04<00:03,  3.74it/s]Epoch 1  :  67%|██████████████████████████████████▋                 | 20/30 [00:05<00:02,  3.78it/s]Epoch 1  :  80%|█████████████████████████████████████████▌          | 24/30 [00:06<00:01,  3.71it/s]Epoch 1  :  93%|████████████████████████████████████████████████▌   | 28/30 [00:07<00:00,  3.73it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    make dirs: ../model/XSimGCL
+Epoch 1     loss=1.1013 [10.0 s]	dev=(HR@5:0.2021,NDCG@5:0.1509) [0.3 s] *
+Epoch 2  :   0%|                                                             | 0/30 [00:00<?, ?it/s]Epoch 2  :  13%|███████                                              | 4/30 [00:01<00:07,  3.54it/s]Epoch 2  :  27%|██████████████▏                                      | 8/30 [00:02<00:06,  3.65it/s]Epoch 2  :  40%|████████████████████▊                               | 12/30 [00:03<00:04,  3.68it/s]Epoch 2  :  53%|███████████████████████████▋                        | 16/30 [00:04<00:03,  3.77it/s]Epoch 2  :  67%|██████████████████████████████████▋                 | 20/30 [00:05<00:02,  3.78it/s]Epoch 2  :  80%|█████████████████████████████████████████▌          | 24/30 [00:06<00:01,  3.79it/s]Epoch 2  :  93%|████████████████████████████████████████████████▌   | 28/30 [00:07<00:00,  3.66it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Epoch 2     loss=1.0577 [8.3 s]	dev=(HR@5:0.2356,NDCG@5:0.1787) [0.3 s] *
+Epoch 3  :   0%|                                                             | 0/30 [00:00<?, ?it/s]Epoch 3  :  13%|███████                                              | 4/30 [00:01<00:07,  3.58it/s]Epoch 3  :  27%|██████████████▏                                      | 8/30 [00:02<00:05,  3.74it/s]Epoch 3  :  40%|████████████████████▊                               | 12/30 [00:03<00:04,  3.69it/s]Epoch 3  :  53%|███████████████████████████▋                        | 16/30 [00:04<00:03,  3.60it/s]Epoch 3  :  67%|██████████████████████████████████▋                 | 20/30 [00:05<00:02,  3.63it/s]Epoch 3  :  80%|█████████████████████████████████████████▌          | 24/30 [00:06<00:01,  3.66it/s]Epoch 3  :  93%|████████████████████████████████████████████████▌   | 28/30 [00:07<00:00,  3.75it/s]                                                                                                    Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    Epoch 3     loss=1.0497 [8.3 s]	dev=(HR@5:0.2556,NDCG@5:0.1955) [0.3 s] *
+
+Best Iter(dev)=    3	 dev=(HR@5:0.2556,NDCG@5:0.1955) [27.4 s] 
+Load model from ../model/XSimGCL/XSimGCL__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-06__emb_size=64__n_layers=2__cl_rate=0.05__eps=0.1__tau=0.2__layer_cl=1.pt
+Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    
+Dev  After Training: (HR@5:0.2556,NDCG@5:0.1955,HR@10:0.3327,NDCG@10:0.2203,HR@20:0.4444,NDCG@20:0.2484)
+Predict:   0%|                                                                | 0/4 [00:00<?, ?it/s]                                                                                                    
+Test After Training: (HR@5:0.1995,NDCG@5:0.1487,HR@10:0.2730,NDCG@10:0.1723,HR@20:0.3821,NDCG@20:0.1996)
+
+--------------------------------------------- END: 2026-12-11 14:05:13 ---------------------------------------------
+------------------
