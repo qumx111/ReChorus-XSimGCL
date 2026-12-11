@@ -1,0 +1,75 @@
+INFO:root:Namespace(model_name='XSimGCL', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-11 13:24:46 ---------------------------------------------
+INFO:root:
+=========================================
+ Arguments          | Values             
+=========================================
+ batch_size         | 4096              
+ cl_rate            | 0.01              
+ data_appendix      |                   
+ dataset            | MovieLens_1M_small
+ dropout            | 0                 
+ early_stop         | 10                
+ emb_size           | 64                
+ epoch              | 20                
+ eps                | 0.1               
+ eval_batch_size    | 4096              
+ gpu                |                   
+ include_initial    | 1                 
+ l2                 | 1e-06             
+ layer_cl           | 1                 
+ lr                 | 0.001             
+ main_metric        |                   
+ n_layers           | 2                 
+ num_neg            | 1                 
+ num_workers        | 0                 
+ optimizer          | Adam              
+ random_seed        | 1                 
+ save_final_results | 0                 
+ tau                | 0.2               
+ test_all           | 0                 
+ topk               | 5,10,20           
+=========================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from data\MovieLens_1M_small\BaseReader.pkl
+INFO:root:#params: 198848
+INFO:root:XSimGCL(
+  (encoder): XSimGCL_Encoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.FloatTensor of size 2106x64]
+        (user_emb): Parameter containing: [torch.FloatTensor of size 1001x64]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0530,NDCG@5:0.0326,HR@10:0.1090,NDCG@10:0.0504,HR@20:0.2080,NDCG@20:0.0749)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.7790 [3.9 s]	dev=(HR@5:0.0810,NDCG@5:0.0529) [0.0 s] *
+INFO:root:Epoch 2     loss=0.7554 [2.0 s]	dev=(HR@5:0.1100,NDCG@5:0.0718) [0.0 s] *
+INFO:root:Epoch 3     loss=0.7495 [2.1 s]	dev=(HR@5:0.1330,NDCG@5:0.0853) [0.0 s] *
+INFO:root:Epoch 4     loss=0.7466 [2.3 s]	dev=(HR@5:0.1550,NDCG@5:0.1028) [0.0 s] *
+INFO:root:Epoch 5     loss=0.7446 [2.2 s]	dev=(HR@5:0.1780,NDCG@5:0.1230) [0.0 s] *
+INFO:root:Epoch 6     loss=0.7429 [2.1 s]	dev=(HR@5:0.2150,NDCG@5:0.1474) [0.0 s] *
+INFO:root:Epoch 7     loss=0.7411 [2.3 s]	dev=(HR@5:0.2470,NDCG@5:0.1700) [0.0 s] *
+INFO:root:Epoch 8     loss=0.7392 [2.3 s]	dev=(HR@5:0.2680,NDCG@5:0.1854) [0.0 s] *
+INFO:root:Epoch 9     loss=0.7367 [2.0 s]	dev=(HR@5:0.3120,NDCG@5:0.2141) [0.0 s] *
+INFO:root:Epoch 10    loss=0.7332 [2.2 s]	dev=(HR@5:0.3570,NDCG@5:0.2416) [0.0 s] *
+INFO:root:Epoch 11    loss=0.7275 [2.0 s]	dev=(HR@5:0.3760,NDCG@5:0.2566) [0.0 s] *
+INFO:root:Epoch 12    loss=0.7168 [2.3 s]	dev=(HR@5:0.3730,NDCG@5:0.2558) [0.0 s]
+INFO:root:Epoch 13    loss=0.6953 [2.2 s]	dev=(HR@5:0.3570,NDCG@5:0.2435) [0.0 s]
+INFO:root:Epoch 14    loss=0.6574 [2.1 s]	dev=(HR@5:0.3320,NDCG@5:0.2281) [0.0 s]
+INFO:root:Epoch 15    loss=0.6069 [2.3 s]	dev=(HR@5:0.3220,NDCG@5:0.2155) [0.0 s]
+INFO:root:Epoch 16    loss=0.5591 [2.1 s]	dev=(HR@5:0.3140,NDCG@5:0.2093) [0.0 s]
+INFO:root:Epoch 17    loss=0.5234 [2.1 s]	dev=(HR@5:0.3140,NDCG@5:0.2082) [0.0 s]
+INFO:root:Epoch 18    loss=0.4986 [2.0 s]	dev=(HR@5:0.3100,NDCG@5:0.2070) [0.0 s]
+INFO:root:Epoch 19    loss=0.4800 [2.0 s]	dev=(HR@5:0.3130,NDCG@5:0.2091) [0.0 s]
+INFO:root:Epoch 20    loss=0.4669 [2.0 s]	dev=(HR@5:0.3150,NDCG@5:0.2108) [0.0 s]
+INFO:root:Early stop at 20 based on dev result.
+INFO:root:
+Best Iter(dev)=   11	 dev=(HR@5:0.3760,NDCG@5:0.2566) [45.3 s] 
+INFO:root:Load model from model/MovieLens_1M_small/XSimGCL_init001/seed1.pt
+INFO:root:
+Dev  After Training: (HR@5:0.3760,NDCG@5:0.2566,HR@10:0.5090,NDCG@10:0.3000,HR@20:0.6600,NDCG@20:0.3383)
+INFO:root:
+Test After Training: (HR@5:0.2880,NDCG@5:0.1974,HR@10:0.4410,NDCG@10:0.2469,HR@20:0.6040,NDCG@20:0.2880)
+INFO:root:
+--------------------------------------------- END: 2026-12-11 13:25:32 ---------------------------------------------

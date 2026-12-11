@@ -2,3 +2,9 @@ dataset,model,seed,HR@5,NDCG@5,HR@10,NDCG@10,HR@20,NDCG@20
 Grocery_and_Gourmet_Food,BPRMF,0,0.3009,0.2057,0.4156,0.2429,0.5254,0.2706
 Grocery_and_Gourmet_Food,LightGCN,0,0.3504,0.2392,0.4756,0.2799,0.5954,0.3102
 Grocery_and_Gourmet_Food,XSimGCL,0,0.3773,0.2631,0.5005,0.3031,0.606,0.3297
+Grocery_and_Gourmet_Food,BPRMF,1,0.3075,0.2108,0.4237,0.2485,0.5331,0.2761
+Grocery_and_Gourmet_Food,LightGCN,1,0.3517,0.2402,0.4783,0.2814,0.5955,0.3109
+Grocery_and_Gourmet_Food,XSimGCL,1,0.3778,0.2636,0.5006,0.3035,0.6059,0.3301
+Grocery_and_Gourmet_Food,BPRMF,2,0.3017,0.2071,0.4176,0.2448,0.5285,0.2729
+Grocery_and_Gourmet_Food,LightGCN,2,0.3529,0.2408,0.479,0.2817,0.5958,0.3112
+Grocery_and_Gourmet_Food,XSimGCL,2,0.3773,0.2617,0.4967,0.3005,0.6021,0.3271

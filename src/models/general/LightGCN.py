@@ -131,9 +131,9 @@ class LGCNEncoder(nn.Module):
 	@staticmethod
 	def _convert_sp_mat_to_sp_tensor(X):
 		coo = X.tocoo()
-		i = torch.LongTensor([coo.row, coo.col])
+		i = torch.LongTensor(np.vstack([coo.row, coo.col]))
 		v = torch.from_numpy(coo.data).float()
-		return torch.sparse.FloatTensor(i, v, coo.shape)
+		return torch.sparse_coo_tensor(i, v, tuple(coo.shape)).coalesce()
 
 	def forward(self, users, items):
 		ego_embeddings = torch.cat([self.embedding_dict['user_emb'], self.embedding_dict['item_emb']], 0)

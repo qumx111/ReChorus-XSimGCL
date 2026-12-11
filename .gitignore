@@ -7,7 +7,6 @@ __pycache__/
 figure/
 doc/
 model/
-log/
 *.pt
 tmp/
 search.py

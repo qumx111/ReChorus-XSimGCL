@@ -1,0 +1,5 @@
+dataset,variant,seed,HR@5,NDCG@5,HR@10,NDCG@10,HR@20,NDCG@20
+Grocery_and_Gourmet_Food,full,0,0.3772,0.2631,0.5006,0.3032,0.606,0.3298
+Grocery_and_Gourmet_Food,no_cl,0,0.3591,0.2457,0.4863,0.287,0.6069,0.3174
+Grocery_and_Gourmet_Food,layer_cl_2,0,0.3729,0.2605,0.4912,0.299,0.5969,0.3257
+Grocery_and_Gourmet_Food,with_init,0,0.3531,0.2444,0.4645,0.2806,0.5605,0.3048

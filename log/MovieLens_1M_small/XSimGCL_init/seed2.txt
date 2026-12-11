@@ -1,0 +1,74 @@
+INFO:root:Namespace(model_name='XSimGCL', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-11 13:22:47 ---------------------------------------------
+INFO:root:
+=========================================
+ Arguments          | Values             
+=========================================
+ batch_size         | 4096              
+ cl_rate            | 0.05              
+ data_appendix      |                   
+ dataset            | MovieLens_1M_small
+ dropout            | 0                 
+ early_stop         | 10                
+ emb_size           | 64                
+ epoch              | 20                
+ eps                | 0.1               
+ eval_batch_size    | 4096              
+ gpu                |                   
+ include_initial    | 1                 
+ l2                 | 1e-06             
+ layer_cl           | 1                 
+ lr                 | 0.001             
+ main_metric        |                   
+ n_layers           | 2                 
+ num_neg            | 1                 
+ num_workers        | 0                 
+ optimizer          | Adam              
+ random_seed        | 2                 
+ save_final_results | 0                 
+ tau                | 0.2               
+ test_all           | 0                 
+ topk               | 5,10,20           
+=========================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from data\MovieLens_1M_small\BaseReader.pkl
+INFO:root:#params: 198848
+INFO:root:XSimGCL(
+  (encoder): XSimGCL_Encoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.FloatTensor of size 2106x64]
+        (user_emb): Parameter containing: [torch.FloatTensor of size 1001x64]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0480,NDCG@5:0.0292,HR@10:0.0970,NDCG@10:0.0448,HR@20:0.1990,NDCG@20:0.0705)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=1.1261 [5.5 s]	dev=(HR@5:0.0620,NDCG@5:0.0397) [0.0 s] *
+INFO:root:Epoch 2     loss=1.0123 [2.0 s]	dev=(HR@5:0.0760,NDCG@5:0.0483) [0.0 s] *
+INFO:root:Epoch 3     loss=0.9854 [2.0 s]	dev=(HR@5:0.0790,NDCG@5:0.0510) [0.0 s] *
+INFO:root:Epoch 4     loss=0.9741 [2.4 s]	dev=(HR@5:0.0930,NDCG@5:0.0593) [0.0 s] *
+INFO:root:Epoch 5     loss=0.9677 [2.3 s]	dev=(HR@5:0.1010,NDCG@5:0.0641) [0.0 s] *
+INFO:root:Epoch 6     loss=0.9637 [2.2 s]	dev=(HR@5:0.1000,NDCG@5:0.0654) [0.0 s]
+INFO:root:Epoch 7     loss=0.9606 [2.0 s]	dev=(HR@5:0.1100,NDCG@5:0.0695) [0.0 s] *
+INFO:root:Epoch 8     loss=0.9585 [2.1 s]	dev=(HR@5:0.1240,NDCG@5:0.0779) [0.0 s] *
+INFO:root:Epoch 9     loss=0.9566 [2.1 s]	dev=(HR@5:0.1230,NDCG@5:0.0797) [0.0 s]
+INFO:root:Epoch 10    loss=0.9549 [2.0 s]	dev=(HR@5:0.1330,NDCG@5:0.0869) [0.0 s] *
+INFO:root:Epoch 11    loss=0.9538 [2.0 s]	dev=(HR@5:0.1420,NDCG@5:0.0901) [0.0 s] *
+INFO:root:Epoch 12    loss=0.9525 [2.0 s]	dev=(HR@5:0.1440,NDCG@5:0.0955) [0.0 s] *
+INFO:root:Epoch 13    loss=0.9513 [2.0 s]	dev=(HR@5:0.1510,NDCG@5:0.1019) [0.0 s] *
+INFO:root:Epoch 14    loss=0.9502 [2.0 s]	dev=(HR@5:0.1600,NDCG@5:0.1086) [0.0 s] *
+INFO:root:Epoch 15    loss=0.9491 [2.0 s]	dev=(HR@5:0.1650,NDCG@5:0.1122) [0.0 s] *
+INFO:root:Epoch 16    loss=0.9481 [2.0 s]	dev=(HR@5:0.1710,NDCG@5:0.1176) [0.0 s] *
+INFO:root:Epoch 17    loss=0.9469 [2.0 s]	dev=(HR@5:0.1770,NDCG@5:0.1224) [0.0 s] *
+INFO:root:Epoch 18    loss=0.9458 [2.0 s]	dev=(HR@5:0.1790,NDCG@5:0.1239) [0.0 s] *
+INFO:root:Epoch 19    loss=0.9450 [2.0 s]	dev=(HR@5:0.1830,NDCG@5:0.1256) [0.0 s] *
+INFO:root:Epoch 20    loss=0.9438 [2.0 s]	dev=(HR@5:0.1840,NDCG@5:0.1267) [0.0 s] *
+INFO:root:
+Best Iter(dev)=   20	 dev=(HR@5:0.1840,NDCG@5:0.1267) [45.5 s] 
+INFO:root:Load model from model/MovieLens_1M_small/XSimGCL_init/seed2.pt
+INFO:root:
+Dev  After Training: (HR@5:0.1840,NDCG@5:0.1267,HR@10:0.2640,NDCG@10:0.1521,HR@20:0.3860,NDCG@20:0.1825)
+INFO:root:
+Test After Training: (HR@5:0.1480,NDCG@5:0.0929,HR@10:0.2280,NDCG@10:0.1186,HR@20:0.3660,NDCG@20:0.1533)
+INFO:root:
+--------------------------------------------- END: 2026-12-11 13:23:34 ---------------------------------------------
