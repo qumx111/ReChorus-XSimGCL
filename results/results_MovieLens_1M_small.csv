@@ -1,0 +1,4 @@
+dataset,model,seed,HR@5,NDCG@5,HR@10,NDCG@10,HR@20,NDCG@20
+MovieLens_1M_small,BPRMF,0,0.3,0.1942,0.421,0.2334,0.593,0.2768
+MovieLens_1M_small,LightGCN,0,0.284,0.1815,0.397,0.2176,0.556,0.2576
+MovieLens_1M_small,XSimGCL,0,0.342,0.2339,0.492,0.2824,0.657,0.3243

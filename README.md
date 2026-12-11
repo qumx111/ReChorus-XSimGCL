@@ -21,13 +21,13 @@ src/
 scripts/
   prepare_ml1m.py                  # MovieLens-1M 预处理为 ReChorus Top-K 格式
   run_experiments.py               # 批量运行模型并汇总指标
-data/
-  Grocery_and_Gourmet_Food/        # ReChorus 自带数据集
-  MovieLens_1M/                    # 由 ml-1m.zip 预处理得到
+data/                              # 数据集目录（大文件未随仓库上传，按下文自行生成）
 results/                           # 实验结果 CSV
 figures/                           # 结果图表
 report/                            # 课程报告
 ```
+
+> 数据集文件体积较大，未包含在本远程仓库中。请按第 3 节准备数据。
 
 ## 3. 数据集
 
