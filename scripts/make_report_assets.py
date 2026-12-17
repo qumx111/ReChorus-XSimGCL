@@ -147,9 +147,9 @@ def main():
             ax.set_ylabel(metric)
             lo = min(m - s for m, s in zip(means, stds))
             hi = max(m + s for m, s in zip(means, stds))
-            ax.set_ylim(max(0, lo - 0.05), hi + 0.05)
-            for bar, m in zip(bars, means):
-                ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.005,
+            ax.set_ylim(max(0, lo - 0.05), hi + 0.07)
+            for bar, m, s in zip(bars, means, stds):
+                ax.text(bar.get_x() + bar.get_width() / 2, m + s + 0.005,
                         '{:.4f}'.format(m), ha='center', va='bottom', fontsize=9)
             ax.grid(axis='y', linestyle=':', alpha=0.4)
             fig.tight_layout()
